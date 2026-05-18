@@ -1,6 +1,6 @@
 # notes-cli
 
-A tiny local notes CLI. Stores notes as JSON on disk.
+A tiny local notes CLI. Stores your notes as JSON on disk.
 
 ## Install
 
