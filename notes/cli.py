@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import typer
 
+from notes.search import search as search_notes
 from notes.store import NoteStore
 
 app = typer.Typer(add_completion=False, help="Tiny local notes CLI.")
@@ -39,6 +40,18 @@ def show(note_id: int) -> None:
         raise typer.Exit(code=1)
     typer.echo(f"#{note.id}  ({note.created_at})")
     typer.echo(note.text)
+
+
+@app.command()
+def search(query: str) -> None:
+    """Search notes whose body matches ``query`` (see ``notes.search``)."""
+    store = NoteStore()
+    matches = search_notes(store.list_all(), query)
+    if not matches:
+        typer.echo("(no matches)")
+        return
+    for n in matches:
+        typer.echo(n.short())
 
 
 if __name__ == "__main__":
